@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cozy Reading | Javiera Espinoza Gac</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fondo: #f4ece3;
+      --texto: #2c2717;
+      --amarillo: #e8d67f;
+      --radio: 10px;
+      --espacio: 12px;
+    }
+
+    /* CONFIGURACIÓN GENERAL */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+
+    .pagina-proyecto {
+      width: min(1440px, 94%);
+      margin: 0 auto;
+      padding: 55px 0 80px;
+    }
+
+    /* CÉDULA + ILUSTRACIÓN PRINCIPAL */
+
+    .composicion-principal {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: end;
+    }
+
+    /* CÉDULA */
+
+    .cedula {
+      min-width: 0;
+    }
+
+    .cedula-numero {
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .cedula-titulo {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 60pt;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
+    }
+
+    .cedula-categoria {
+      font-size: 15pt;
+      line-height: 1.5;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+
+    .cedula-descripcion {
+      font-size: 13pt;
+      line-height: 1.6;
+    }
+
+    .cedula-descripcion h2 {
+      font-size: 14pt;
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .cedula-descripcion p + p {
+      margin-top: 15px;
+    }
+
+    .bloque-descripcion + .bloque-descripcion {
+      margin-top: 26px;
+    }
+
+    /* IMÁGENES GENERALES */
+
+    .media-item {
+      min-width: 0;
+      overflow: hidden;
+      border-radius: var(--radio);
+    }
+
+    .media-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .65s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .media-item:hover img {
+      transform: scale(1.025);
+    }
+
+    /* RECURSO 5 - ALINEADO CON EL FINAL DE LA CÉDULA */
+
+    .imagen-principal {
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      border-radius: 0;
+      align-self: end;
+      position: relative;
+    }
+
+    .imagen-principal img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      transform: none !important;
+    }
+
+    /* FOTO01 + FOTO02 */
+
+    .galeria-horizontal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--espacio);
+      margin-top: 65px;
+    }
+
+    .galeria-horizontal .media-item {
+      aspect-ratio: 1.8 / 1;
+    }
+
+    .galeria-horizontal img {
+      object-fit: contain;
+    }
+
+    /* FOTO03 A FOTO06 */
+
+    .galeria-vertical {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--espacio);
+      margin-top: var(--espacio);
+    }
+
+    .galeria-vertical .media-item {
+      aspect-ratio: 9 / 16;
+    }
+
+    .galeria-vertical img {
+      object-fit: cover;
+    }
+
+    /* FOTO07 - PNG TRANSPARENTE */
+
+    .seccion-recursos {
+      width: 100%;
+      margin-top: var(--espacio);
+    }
+
+    .recurso-transparente {
+      width: 100%;
+      overflow: visible;
+    }
+
+    .recurso-transparente img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* VIDEO COMPLETO */
+
+    .seccion-video-vertical {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--espacio);
+    }
+
+    .video-vertical {
+      width: min(100%, 520px);
+      overflow: hidden;
+      border-radius: var(--radio);
+    }
+
+    .video-vertical video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* NAVEGACIÓN INFERIOR */
+
+    .navegacion-final {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-top: 65px;
+      font-size: 15px;
+    }
+
+    .navegacion-final a {
+      transition: transform .3s ease;
+    }
+
+    .navegacion-final a:hover {
+      transform: translateY(-4px);
+    }
+
+    .volver-boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 27px;
+      background: var(--amarillo);
+      border: 1px solid var(--texto);
+      border-radius: 999px;
+    }
+
+    /* YORATON */
+
+    .raton-atajo {
+      position: fixed;
+      top: 24px;
+      left: 28px;
+      width: 75px;
+      z-index: 100;
+      cursor: pointer;
+    }
+
+    .raton-atajo img {
+      width: 100%;
+      height: auto;
+      transform-origin: center;
+      animation: balanceo 3s ease-in-out infinite;
+    }
+
+    @keyframes balanceo {
+      0%, 100% {
+        transform: rotate(-18deg);
+      }
+
+      50% {
+        transform: rotate(18deg);
+      }
+    }
+
+    .raton-atajo img.girando {
+      animation: vueltaCompleta 1s ease-in-out 1;
+    }
+
+    @keyframes vueltaCompleta {
+      from {
+        transform: rotate(0);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ANIMACIONES DE APARICIÓN */
+
+    .revelar {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .revelar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1100px) {
+      .composicion-principal {
+        gap: 20px;
+      }
+
+      .cedula-titulo {
+        font-size: clamp(48px, 6vw, 80px);
+      }
+
+      .galeria-horizontal {
+        margin-top: 40px;
+      }
+    }
+
+    /* CELULAR */
+
+    @media (max-width: 700px) {
+      .pagina-proyecto {
+        width: 90%;
+        padding: 100px 0 70px;
+      }
+
+      .composicion-principal {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .cedula-titulo {
+        font-size: clamp(48px, 10vw, 80px);
+      }
+
+      .imagen-principal {
+        width: 100%;
+        max-width: 440px;
+        justify-self: center;
+        margin: 0;
+      }
+
+      .galeria-horizontal {
+        grid-template-columns: 1fr;
+        margin-top: 24px;
+      }
+
+      .galeria-vertical {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .video-vertical {
+        width: min(100%, 420px);
+      }
+
+      .navegacion-final {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        margin-top: 55px;
+      }
+
+      .raton-atajo {
+        width: 62px;
+        top: 18px;
+        left: 18px;
+      }
+    }
+
+    /* ACCESIBILIDAD */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .revelar {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="pagina-proyecto">
+
+    <!-- CÉDULA + RECURSO 5 -->
+
+    <section class="composicion-principal">
+
+      <article class="cedula revelar">
+
+        <p class="cedula-numero">
+          ( PROYECTO 03 )
+        </p>
+
+        <h1 class="cedula-titulo">
+          Cozy Reading
+        </h1>
+
+        <p class="cedula-categoria">
+          Motion graphics · Ilustración vectorial · Animación
+        </p>
+
+        <div class="cedula-descripcion">
+
+          <!-- CONCEPTO -->
+
+          <div class="bloque-descripcion">
+
+            <h2>Concepto</h2>
+
+            <p>
+              Cozy Reading es un motion explainer que presenta,
+              paso a paso, cómo preparar una tarde de lectura
+              perfecta. A través de una estética tierna y
+              acogedora, la propuesta combina instrucciones
+              visuales con pequeñas situaciones de humor
+              protagonizadas por un gato travieso, que aparece
+              a lo largo de la animación interrumpiendo la
+              tranquilidad del ambiente. Este contraste entre
+              calma y travesura busca generar una experiencia
+              entretenida y cercana.
+            </p>
+
+          </div>
+
+          <!-- DESARROLLO VISUAL -->
+
+          <div class="bloque-descripcion">
+
+            <h2>Desarrollo visual</h2>
+
+            <p>
+              El proyecto se desarrolló mediante ilustraciones
+              vectoriales, una paleta de colores pastel y
+              escenarios inspirados en espacios cotidianos
+              del hogar. Se diseñaron un personaje principal,
+              objetos y composiciones que posteriormente
+              fueron animados mediante técnicas básicas de
+              motion graphics. La propuesta permitió explorar
+              la relación entre ilustración, movimiento y
+              narrativa visual, utilizando transiciones y
+              animaciones para dar continuidad a cada paso
+              del explainer.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- RECURSO 5 -->
+
+      <figure class="imagen-principal revelar">
+
+        <img
+          src="../imagenes-proyectos/proyecto03/Recurso 5.png"
+          alt="Ilustración principal de Cozy Reading"
+          draggable="false"
+        >
+
+      </figure>
+
+    </section>
+
+    <!-- FOTO01 Y FOTO02 -->
+
+    <section class="galeria-horizontal">
+
+      <figure class="media-item revelar">
+
+        <img
+          src="../imagenes-proyectos/proyecto03/Foto01.png"
+          alt="Diseño Cozy Reading"
+          loading="lazy"
+        >
+
+      </figure>
+
+      <figure class="media-item revelar">
+
+        <img
+          src="../imagenes-proyectos/proyecto03/Foto02.png"
+          alt="Identidad visual del personaje Gatito Travieso"
+          loading="lazy"
+        >
+
+      </figure>
+
+    </section>
+
+    <!-- FOTO03 A FOTO06 -->
+
+    <section class="galeria-vertical">
+
+      <figure class="media-item revelar">
+
+        <img
+          src="../imagenes-proyectos/proyecto03/Foto03.png"
+          alt="Escenario ilustrado del escritorio"
+          loading="lazy"
+        >
+
+      </figure>
+
+      <figure class="media-item revelar">
+
+        <img
+          src="../imagenes-proyectos/proyecto03/Foto04.png"
+          alt="Escenario ilustrado de la sala"
+          loading="lazy"
+        >
+
+      </figure>
+
+      <figure class="media-item revelar">
+
+        <img
+          src="../imagenes-proyectos/proyecto03/Foto05.png"
+          alt="Escenario ilustrado de la cocina"
+          loading="lazy"
+        >
+
+      </figure>
+
+      <figure class="media-item revelar">
+
+        <img
+          src="../imagenes-proyectos/proyecto03/Foto06.png"
+          alt="Escenario final de Cozy Reading"
+          loading="lazy"
+        >
+
+      </figure>
+
+    </section>
+
+    <!-- FOTO07 -->
+
+    <section class="seccion-recursos revelar">
+
+      <figure class="recurso-transparente">
+
+        <img
+          src="../imagenes-proyectos/proyecto03/Foto07.png"
+          alt="Elementos vectoriales de Cozy Reading"
+          loading="lazy"
+        >
+
+      </figure>
+
+    </section>
+
+    <!-- VIDEO COMPLETO -->
+
+    <section class="seccion-video-vertical revelar">
+
+      <div class="video-vertical">
+
+        <video
+          id="videoCozy"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Animación completa de Cozy Reading"
+        >
+
+          <source
+            src="../imagenes-proyectos/proyecto03/VideoCompleto.mp4"
+            type="video/mp4"
+          >
+
+          Tu navegador no admite video.
+
+        </video>
+
+      </div>
+
+    </section>
+
+    <!-- NAVEGACIÓN INFERIOR -->
+
+    <nav class="navegacion-final revelar">
+
+      <a
+        href="../index.html#proyectos"
+        class="volver-boton"
+      >
+        ← Volver a proyectos
+      </a>
+
+      <a href="../index.html#contacto">
+        CONTACTO ↗
+      </a>
+
+    </nav>
+
+  </main>
+
+  <!-- YORATON -->
+
+  <a
+    href="../index.html#inicio"
+    class="raton-atajo"
+    aria-label="Volver al inicio del portafolio"
+    title="Volver al inicio"
+  >
+
+    <img
+      src="../assets/YoRaton.png"
+      alt=""
+      draggable="false"
+    >
+
+  </a>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      /* ANIMACIONES DE APARICIÓN */
+
+      const elementos = document.querySelectorAll(".revelar");
+
+      if ("IntersectionObserver" in window) {
+
+        const observador = new IntersectionObserver(entradas => {
+
+          entradas.forEach(entrada => {
+
+            if (entrada.isIntersecting) {
+              entrada.target.classList.add("visible");
+              observador.unobserve(entrada.target);
+            }
+
+          });
+
+        }, {
+          threshold: 0.1
+        });
+
+        elementos.forEach(elemento => {
+          observador.observe(elemento);
+        });
+
+      } else {
+
+        elementos.forEach(elemento => {
+          elemento.classList.add("visible");
+        });
+
+      }
+
+      /* ANIMACIÓN YORATON */
+
+      const atajo = document.querySelector(".raton-atajo");
+      const raton = atajo?.querySelector("img");
+
+      if (atajo && raton) {
+
+        atajo.addEventListener("mouseenter", () => {
+
+          raton.classList.remove("girando");
+
+          void raton.offsetWidth;
+
+          raton.classList.add("girando");
+
+        });
+
+        raton.addEventListener("animationend", evento => {
+
+          if (evento.animationName === "vueltaCompleta") {
+            raton.classList.remove("girando");
+          }
+
+        });
+
+      }
+
+      /* VIDEO: REPRODUCCIÓN AL LLEGAR A SU SECCIÓN */
+
+      const video = document.getElementById("videoCozy");
+
+      if (video) {
+
+        let iniciado = false;
+        let visible = false;
+
+        video.muted = true;
+        video.pause();
+
+        const controlarVideo = () => {
+
+          if (visible && !document.hidden) {
+
+            if (!iniciado) {
+              video.currentTime = 0;
+              iniciado = true;
+            }
+
+            if (video.paused) {
+
+              const reproduccion = video.play();
+
+              if (reproduccion) {
+                reproduccion.catch(() => {});
+              }
+
+            }
+
+          } else {
+
+            video.pause();
+            video.muted = true;
+
+          }
+
+        };
+
+        /* OBSERVAR VISIBILIDAD DEL VIDEO */
+
+        if ("IntersectionObserver" in window) {
+
+          const observadorVideo = new IntersectionObserver(entradas => {
+
+            entradas.forEach(entrada => {
+
+              visible = entrada.isIntersecting;
+              controlarVideo();
+
+            });
+
+          }, {
+            threshold: 0.25
+          });
+
+          observadorVideo.observe(video);
+
+        } else {
+
+          const revisarVisibilidad = () => {
+
+            const rect = video.getBoundingClientRect();
+
+            visible =
+              rect.top < window.innerHeight &&
+              rect.bottom > 0;
+
+            controlarVideo();
+
+          };
+
+          window.addEventListener("scroll", revisarVisibilidad, {
+            passive: true
+          });
+
+          window.addEventListener("resize", revisarVisibilidad);
+
+          revisarVisibilidad();
+
+        }
+
+        /* SONIDO AL PASAR EL MOUSE */
+
+        video.addEventListener("mouseenter", () => {
+
+          if (visible && !document.hidden) {
+            video.muted = false;
+          }
+
+        });
+
+        /* SILENCIAR AL RETIRAR EL MOUSE */
+
+        video.addEventListener("mouseleave", () => {
+          video.muted = true;
+        });
+
+        /* SILENCIAR SI SE PIERDE EL FOCO */
+
+        window.addEventListener("blur", () => {
+          video.muted = true;
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          controlarVideo();
+        });
+
+      }
+
+    });
+  </script>
+
+</body>
+</html>

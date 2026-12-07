@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>samay | Javiera Espinoza Gac</title>
+
+  <!-- TIPOGRAFÍAS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    /* ==============================
+       CONFIGURACIÓN GENERAL
+    ============================== */
+
+    :root {
+      --fondo: #f4ece3;
+      --texto: #2c2717;
+      --amarillo: #e8d67f;
+      --radio: 10px;
+      --espacio-video: 35px;
+      --espacio-galeria: 30px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==============================
+       CONTENEDOR PRINCIPAL
+    ============================== */
+
+    .pagina-proyecto {
+      width: min(1400px, 94%);
+      margin: 0 auto;
+      padding: 65px 0 90px;
+    }
+
+    /* ==============================
+       COMPOSICIÓN SUPERIOR
+    ============================== */
+
+    .composicion-principal {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+
+      /* NUEVO: MÁS AIRE ANTES DEL VIDEO */
+      margin-bottom: 75px;
+    }
+
+    /* ==============================
+       CÉDULA
+    ============================== */
+
+    .cedula {
+      min-width: 0;
+    }
+
+    .cedula-numero {
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    .cedula-titulo {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 60pt;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      margin-bottom: 25px;
+      text-transform: none;
+    }
+
+    .cedula-categoria {
+      font-size: 15pt;
+      text-transform: uppercase;
+      line-height: 1.4;
+      margin-bottom: 35px;
+    }
+
+    .cedula-descripcion {
+      font-size: 13pt;
+      line-height: 1.6;
+    }
+
+    .bloque-descripcion + .bloque-descripcion {
+      margin-top: 27px;
+    }
+
+    .bloque-descripcion h2 {
+      font-size: 14pt;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    /* ==============================
+       FOTO01 — PORTADA
+    ============================== */
+
+    .foto-portada {
+      width: 100%;
+      max-width: none;
+      justify-self: stretch;
+      align-self: center;
+      margin: 0;
+      overflow: visible;
+    }
+
+    .foto-portada img {
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* ==============================
+       VIDEO
+    ============================== */
+
+    .seccion-video {
+      width: 100%;
+
+      /* NUEVO: ESPACIO ANTES DE FOTO02 */
+      margin-bottom: var(--espacio-video);
+    }
+
+    .video-contenedor {
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--radio);
+    }
+
+    .video-contenedor video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* ==============================
+       GALERÍA DE FOTOGRAFÍAS
+    ============================== */
+
+    .galeria-vertical {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+
+      /* NUEVO: MÁS ESPACIO ENTRE FOTOS */
+      gap: var(--espacio-galeria);
+    }
+
+    .imagen-proyecto {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: var(--radio);
+
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .imagen-proyecto img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      opacity: 1;
+      visibility: visible;
+      transition: transform 0.6s ease;
+    }
+
+    .imagen-proyecto:hover img {
+      transform: scale(1.015);
+    }
+
+    /* ==============================
+       NAVEGACIÓN INFERIOR
+    ============================== */
+
+    .navegacion-final {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-top: 85px;
+      font-size: 15px;
+    }
+
+    .volver-boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 27px;
+      background: var(--amarillo);
+      border: 1px solid var(--texto);
+      border-radius: 999px;
+    }
+
+    .navegacion-final a {
+      transition: transform 0.3s ease;
+    }
+
+    .navegacion-final a:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ==============================
+       YORATON
+    ============================== */
+
+    .raton-atajo {
+      position: fixed;
+      top: 24px;
+      left: 28px;
+      width: 75px;
+      z-index: 100;
+      cursor: pointer;
+    }
+
+    .raton-atajo img {
+      width: 100%;
+      height: auto;
+      transform-origin: center;
+      animation: balanceo 3s ease-in-out infinite;
+    }
+
+    @keyframes balanceo {
+      0%, 100% {
+        transform: rotate(-18deg);
+      }
+
+      50% {
+        transform: rotate(18deg);
+      }
+    }
+
+    .raton-atajo img.girando {
+      animation: vueltaCompleta 1s ease-in-out 1;
+    }
+
+    @keyframes vueltaCompleta {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ==============================
+       ANIMACIONES DE APARICIÓN
+    ============================== */
+
+    .revelar {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+
+      .js-animaciones .revelar {
+        opacity: 0;
+        transform: translateY(25px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .js-animaciones .revelar.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    /* ==============================
+       TABLETS
+    ============================== */
+
+    @media (max-width: 900px) {
+
+      .composicion-principal {
+        grid-template-columns:
+          minmax(0, 1fr)
+          minmax(0, 1fr);
+        gap: 20px;
+        margin-bottom: 60px;
+      }
+
+      .cedula-titulo {
+        font-size: clamp(48px, 6vw, 80px);
+      }
+
+      .cedula-descripcion {
+        font-size: 12pt;
+      }
+
+      .cedula-categoria {
+        font-size: 13pt;
+      }
+
+    }
+
+    /* ==============================
+       CELULARES
+    ============================== */
+
+    @media (max-width: 700px) {
+
+      .pagina-proyecto {
+        width: 88%;
+        padding: 115px 0 75px;
+      }
+
+      .composicion-principal {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 45px;
+      }
+
+      .cedula-titulo {
+        font-size: clamp(50px, 10vw, 80px);
+      }
+
+      .cedula-categoria {
+        font-size: 13pt;
+      }
+
+      .cedula-descripcion {
+        font-size: 13pt;
+      }
+
+      .foto-portada {
+        width: 100%;
+        max-width: none;
+        justify-self: center;
+      }
+
+      .seccion-video {
+        margin-bottom: 22px;
+      }
+
+      .galeria-vertical {
+        gap: 22px;
+      }
+
+      .navegacion-final {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        margin-top: 65px;
+      }
+
+      .raton-atajo {
+        width: 62px;
+        top: 18px;
+        left: 18px;
+      }
+
+    }
+
+    /* ==============================
+       ACCESIBILIDAD
+    ============================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .revelar {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <main class="pagina-proyecto">
+
+    <!-- ==========================
+         CÉDULA + FOTO01
+    ========================== -->
+
+    <section class="composicion-principal">
+
+      <article class="cedula revelar">
+
+        <p class="cedula-numero">
+          ( PROYECTO 02 )
+        </p>
+
+        <h1 class="cedula-titulo">
+          samay
+        </h1>
+
+        <p class="cedula-categoria">
+          IDENTIDAD VISUAL · DISEÑO DE MARCA · DISEÑO EDITORIAL
+        </p>
+
+        <div class="cedula-descripcion">
+
+          <!-- CONCEPTO -->
+
+          <div class="bloque-descripcion">
+
+            <h2>CONCEPTO</h2>
+
+            <p>
+              SAMAY nace de un ejercicio de creación de marca a partir
+              de un usuario ficticio: la rana arborícola de ojos rojos.
+              Mediante una investigación de sus características,
+              necesidades y entorno, se desarrolló una línea de skincare
+              pensada para su cuidado. La propuesta toma como inspiración
+              los conceptos de humedad, calma y equilibrio, transformándolos
+              en una identidad visual que conecta las necesidades del
+              usuario con el universo estético de la marca.
+            </p>
+
+          </div>
+
+          <!-- DESARROLLO VISUAL -->
+
+          <div class="bloque-descripcion">
+
+            <h2>DESARROLLO VISUAL</h2>
+
+            <p>
+              A partir del concepto se desarrolló un manual de marca que
+              establece los lineamientos gráficos y conceptuales de SAMAY.
+              Este reúne la construcción del logotipo, el sistema visual
+              y las normas de aplicación, buscando mantener una identidad
+              coherente y reconocible. El proyecto permitió explorar el
+              proceso de creación de una marca, desde la investigación
+              inicial hasta la definición de un lenguaje gráfico adaptable
+              a packaging, redes sociales y otras piezas de diseño.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- FOTO01 -->
+
+      <figure class="foto-portada revelar">
+
+        <img
+          src="../imagenes-proyectos/proyecto02/Foto01.png"
+          alt="Manual de identidad visual SAMAY"
+          draggable="false"
+          fetchpriority="high"
+        >
+
+      </figure>
+
+    </section>
+
+    <!-- ==========================
+         VIDEO01
+    ========================== -->
+
+    <section class="seccion-video">
+
+      <div class="video-contenedor">
+
+        <video
+          id="videoProyecto02"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-label="Video del Proyecto SAMAY"
+        >
+
+          <source
+            src="../imagenes-proyectos/proyecto02/Video01.mp4"
+            type="video/mp4"
+          >
+
+          Tu navegador no admite la reproducción de video.
+
+        </video>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================
+         GALERÍA VERTICAL
+    ========================== -->
+
+    <section class="galeria-vertical">
+
+      <!-- FOTO02 -->
+
+      <figure class="imagen-proyecto">
+
+        <img
+          src="../imagenes-proyectos/proyecto02/Foto02.png"
+          alt="Segunda imagen del Proyecto SAMAY"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        >
+
+      </figure>
+
+      <!-- FOTO03 -->
+
+      <figure class="imagen-proyecto">
+
+        <img
+          src="../imagenes-proyectos/proyecto02/Foto03.png"
+          alt="Tercera imagen del Proyecto SAMAY"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        >
+
+      </figure>
+
+      <!-- FOTO04 -->
+
+      <figure class="imagen-proyecto">
+
+        <img
+          src="../imagenes-proyectos/proyecto02/Foto04.png"
+          alt="Cuarta imagen del Proyecto SAMAY"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        >
+
+      </figure>
+
+    </section>
+
+    <!-- ==========================
+         NAVEGACIÓN INFERIOR
+    ========================== -->
+
+    <nav class="navegacion-final revelar">
+
+      <a
+        href="../index.html#proyectos"
+        class="volver-boton"
+      >
+        ← Volver a proyectos
+      </a>
+
+      <a href="../index.html#contacto">
+        CONTACTO ↗
+      </a>
+
+    </nav>
+
+  </main>
+
+  <!-- ==========================
+       YORATON
+    ========================== -->
+
+  <a
+    href="../index.html#inicio"
+    class="raton-atajo"
+    aria-label="Volver al inicio del portafolio"
+    title="Volver al inicio"
+  >
+
+    <img
+      src="../assets/YoRaton.png"
+      alt=""
+      draggable="false"
+    >
+
+  </a>
+
+  <script>
+
+    /* ==========================
+       VIDEO AUTOMÁTICO A 1.15X
+    ========================== */
+
+    const videoSamay = document.getElementById("videoProyecto02");
+
+    if (videoSamay) {
+
+      videoSamay.muted = true;
+      videoSamay.defaultMuted = true;
+      videoSamay.loop = true;
+      videoSamay.autoplay = true;
+
+      videoSamay.defaultPlaybackRate = 1.15;
+      videoSamay.playbackRate = 1.15;
+
+      const intento = videoSamay.play();
+
+      if (intento && typeof intento.catch === "function") {
+        intento.catch(() => {
+          // Algunos navegadores pueden bloquear autoplay.
+        });
+      }
+
+    }
+
+    /* ==========================
+       ANIMACIONES DE APARICIÓN
+    ========================== */
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const elementos = document.querySelectorAll(".revelar");
+
+      if ("IntersectionObserver" in window) {
+
+        const observador = new IntersectionObserver(entradas => {
+
+          entradas.forEach(entrada => {
+
+            if (entrada.isIntersecting) {
+
+              entrada.target.classList.add("visible");
+              observador.unobserve(entrada.target);
+
+            }
+
+          });
+
+        }, {
+          threshold: 0.1
+        });
+
+        elementos.forEach(elemento => {
+          observador.observe(elemento);
+        });
+
+        document.body.classList.add("js-animaciones");
+
+      } else {
+
+        elementos.forEach(elemento => {
+          elemento.classList.add("visible");
+        });
+
+      }
+
+      /* ==========================
+         ANIMACIÓN YORATON
+      ========================== */
+
+      const atajo = document.querySelector(".raton-atajo");
+      const raton = atajo?.querySelector("img");
+
+      if (atajo && raton) {
+
+        atajo.addEventListener("mouseenter", () => {
+
+          raton.classList.remove("girando");
+          void raton.offsetWidth;
+          raton.classList.add("girando");
+
+        });
+
+        raton.addEventListener("animationend", evento => {
+
+          if (evento.animationName === "vueltaCompleta") {
+            raton.classList.remove("girando");
+          }
+
+        });
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

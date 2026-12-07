@@ -1,0 +1,2672 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Portafolio | Javiera Espinoza Gac</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ==========================
+       CONFIGURACIÓN GENERAL
+    ========================== */
+
+    :root {
+      --fondo: #f4ece3;
+      --texto: #2c2717;
+      --amarillo: #e8d67f;
+      --tamano-titulo: 215pt;
+      --tamano-raton: 145px;
+      --bajada-portada: 55px;
+
+      --archivo-alto: 380px;
+      --archivo-separacion: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: transparent;
+      color: inherit;
+    }
+
+    ::-moz-selection {
+      background: transparent;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      -webkit-user-drag: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================
+       PORTADA
+    ========================== */
+
+    .portada {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 110px 5.7% 65px;
+    }
+
+    .portada-header {
+      position: absolute;
+      top: 8%;
+      left: 5.7%;
+      right: 5.7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 15px;
+      z-index: 5;
+    }
+
+    .menu-boton {
+      position: relative;
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      white-space: nowrap;
+      transition: transform .3s ease;
+    }
+
+    .menu-boton::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 100%;
+      height: 1px;
+      background: var(--texto);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+
+    .menu-boton:hover {
+      transform: translateY(-3px);
+    }
+
+    .menu-boton:hover::after {
+      transform: scaleX(1);
+    }
+
+    .flecha {
+      opacity: 0;
+      transform: translateX(-7px);
+      transition: .3s ease;
+    }
+
+    .menu-boton:hover .flecha {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+   /* BOTÓN AMARILLO DE CONTACTO */
+
+.menu-contacto {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 145px;
+  min-height: 48px;
+  flex-shrink: 0;
+  transition: transform .35s ease;
+}
+
+.menu-contacto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.menu-contacto-texto {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "DM Sans", sans-serif;
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--texto);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.menu-contacto:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.menu-contacto-respaldo {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 20px;
+  background: var(--amarillo);
+  border: 1px solid var(--texto);
+  border-radius: 999px;
+  font-size: inherit;
+}
+
+.menu-contacto:has(
+  .menu-contacto-respaldo[style*="inline-flex"]
+) .menu-contacto-texto {
+  display: none;
+}
+
+    .portada-centro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(var(--bajada-portada));
+    }
+
+    .titulo-principal {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: var(--tamano-titulo);
+      line-height: .82;
+      letter-spacing: -.045em;
+      white-space: nowrap;
+    }
+
+    .identidad {
+      margin-top: 65px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .personaje-contenedor {
+      width: var(--tamano-raton);
+      cursor: pointer;
+    }
+
+    .personaje {
+      width: 100%;
+      animation: balanceo 3s ease-in-out infinite;
+    }
+
+    @keyframes balanceo {
+
+      0%, 100% {
+        transform: rotate(-18deg);
+      }
+
+      50% {
+        transform: rotate(18deg);
+      }
+
+    }
+
+    .personaje.girando {
+      animation: vueltaCompleta 1s ease-in-out 1;
+    }
+
+    @keyframes vueltaCompleta {
+
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+
+    }
+
+    .especialidad {
+      margin-top: 48px;
+      font-size: 23pt;
+      line-height: .97;
+      letter-spacing: -.033em;
+      text-align: center;
+    }
+
+    /* ==========================
+       PRESENTACIÓN
+    ========================== */
+
+    .sobre-mi {
+      padding: 0 5.7% 65px;
+    }
+
+    .sobre-mi-contenedor {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+    }
+
+    .seccion-encabezado {
+      padding-top: 65px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .presentacion-contenido {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 12%;
+      padding-top: 125px;
+    }
+
+    .presentacion-texto {
+      max-width: 490px;
+    }
+
+    .nombre-grande {
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(48px, 4.6vw, 76px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+      margin-bottom: 42px;
+    }
+
+    .presentacion-texto p {
+      font-size: 16px;
+      line-height: 1.42;
+      margin-bottom: 20px;
+    }
+
+    .presentacion-imagen {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      justify-self: center;
+    }
+
+    .foto-personal {
+      width: 100%;
+      aspect-ratio: .91;
+      object-fit: cover;
+      filter: grayscale(100%);
+    }
+
+    .burbuja-hola {
+      position: absolute;
+      width: 185px;
+      top: 35%;
+      right: -120px;
+      transform: translateY(-50%);
+      transition: transform .4s ease;
+    }
+
+    .burbuja-hola:hover {
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    /* ==========================
+       HABILIDADES
+    ========================== */
+
+    .habilidades-contenido {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14%;
+      margin-top: 100px;
+    }
+
+    .subtitulo {
+      font-size: 19px;
+      font-weight: 400;
+      margin-bottom: 44px;
+    }
+
+    .herramientas-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .herramienta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      transition: transform .3s ease;
+    }
+
+    .herramienta:hover {
+      transform: translateX(10px);
+    }
+
+    .herramienta-nombre {
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(36px, 3.7vw, 58px);
+      line-height: 1.1;
+    }
+
+    .herramienta-porcentaje {
+      font-size: 15px;
+    }
+
+    .habilidades-derecha {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .bloque-habilidades .subtitulo {
+      margin-bottom: 28px;
+    }
+
+    .bloque-habilidades ul {
+      padding-left: 26px;
+      font-size: 17px;
+      line-height: 1.42;
+    }
+
+    /* ==========================
+       PROYECTOS
+    ========================== */
+
+    .proyectos {
+      padding: 100px 5.7% 85px;
+    }
+
+    .proyectos-contenedor {
+      max-width: 1450px;
+      margin: 0 auto;
+    }
+
+    .proyectos-encabezado {
+      width: min(680px, 86%);
+      margin: 0 auto 65px;
+      text-align: center;
+    }
+
+    .proyectos-titulo {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(48px, 4.6vw, 76px);
+      text-align: center;
+      line-height: 1;
+      letter-spacing: -.035em;
+      margin-bottom: 28px;
+    }
+
+    .proyectos-descripcion {
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .proyectos-grilla {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .proyecto {
+      display: block;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .proyecto-imagen {
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #e9dfd3;
+    }
+
+    .proyecto-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .65s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .proyecto[href="proyectos/proyecto03.html"] .proyecto-imagen img {
+      object-position: center bottom;
+    }
+
+    .proyecto:hover .proyecto-imagen img {
+      transform: scale(1.07);
+    }
+
+    .proyecto-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 13px 3px 25px;
+      font-size: 15px;
+    }
+
+    .proyecto-numero {
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
+    /* ==========================
+       PROYECTO DESTACADO
+
+       SIN RETRASO DE APARICIÓN
+    ========================== */
+
+    .destacado {
+      padding: 20px 5.7% 105px;
+    }
+
+    .destacado-contenedor {
+      max-width: 1450px;
+      margin: 0 auto;
+    }
+
+    .destacado-encabezado {
+      margin-bottom: 32px;
+    }
+
+    .destacado-seccion-titulo {
+      font-family: "Instrument Serif", serif;
+      font-weight: 400;
+      font-size: clamp(32px, 3vw, 46px);
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+
+    .destacado-grilla {
+      display: grid;
+
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.12fr)
+        minmax(0, .82fr);
+
+      gap: clamp(28px, 5vw, 75px);
+      align-items: start;
+    }
+
+    .destacado-izquierda {
+      min-width: 0;
+      padding-top: 0;
+      align-self: start;
+    }
+
+    .destacado-imagen-unica {
+      width: 100%;
+      margin: 0;
+    }
+
+    .destacado-imagen-unica img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .destacado-centro {
+      min-width: 0;
+      padding-top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-self: center;
+    }
+
+    .destacado-nombre {
+      font-family: "Instrument Serif", serif;
+      font-weight: 400;
+      font-size: clamp(38px, 3.7vw, 60px);
+      line-height: .98;
+      letter-spacing: -.04em;
+      margin-bottom: 12px;
+    }
+
+    .destacado-nombre em {
+      font-weight: 400;
+    }
+
+    .destacado-categoria {
+      font-size: 12px;
+      line-height: 1.4;
+      text-transform: uppercase;
+      margin-bottom: 38px;
+    }
+
+    .destacado-descripcion {
+      font-size: 14px;
+      line-height: 1.48;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .destacado-reconocimiento {
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(28px, 2.7vw, 41px);
+      line-height: 1.04;
+      letter-spacing: -.035em;
+      font-weight: 400;
+      margin-top: 38px;
+      max-width: 420px;
+    }
+
+    .destacado-derecha {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      min-width: 0;
+      padding-top: 0;
+      align-self: start;
+    }
+
+    .destacado-figura {
+      width: 100%;
+      margin: 0;
+    }
+
+    .destacado-figura img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .destacado-figura--analoga img {
+      width: 92%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .destacado-figura figcaption {
+      margin-top: 11px;
+      font-size: 11px;
+      line-height: 1.35;
+      text-transform: none;
+      text-align: left;
+    }
+
+    .destacado-figura--analoga figcaption {
+      width: 92%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* GARANTIZAR VISIBILIDAD DEL DESTACADO */
+
+    .destacado .revelar {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    /* ==========================
+       ARCHIVO GRÁFICO
+    ========================== */
+
+    .archivo-grafico {
+      width: 100%;
+      padding: 65px 0 50px;
+    }
+
+    .archivo-encabezado {
+      width: min(680px, 86%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .archivo-titulo {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(48px, 4.6vw, 76px);
+      line-height: 1;
+      letter-spacing: -.035em;
+      margin-bottom: 28px;
+    }
+
+    .archivo-descripcion {
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* VENTANA DEL CARRUSEL */
+
+    .archivo-ventana {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 65px 0;
+      margin-top: 15px;
+    }
+
+    .archivo-ventana[hidden] {
+      display: none;
+    }
+
+    .archivo-pista {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      will-change: transform;
+    }
+
+    .archivo-grupo {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: var(--archivo-separacion);
+      padding-right: var(--archivo-separacion);
+    }
+
+    /* ALTURA FIJA Y ANCHO PROPORCIONAL */
+
+    .archivo-pieza {
+      position: relative;
+      flex: 0 0 auto;
+      width: auto;
+      height: var(--archivo-alto);
+      margin: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      background: transparent;
+      cursor: zoom-in;
+
+      transition:
+        transform .45s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .45s ease;
+    }
+
+    .archivo-pieza img,
+    .archivo-pieza video {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .archivo-pieza:hover {
+      transform: scale(1.20);
+      z-index: 10;
+      box-shadow: 0 12px 30px rgba(44, 39, 23, .15);
+    }
+
+    /* ==========================
+       CONTACTO
+    ========================== */
+
+    .contacto {
+      position: relative;
+      min-height: 740px;
+      background: var(--fondo);
+      padding: 85px 5% 65px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .contacto-titulo {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(42px, 5vw, 68px);
+      line-height: 1;
+      letter-spacing: -.045em;
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .contacto-ilustracion {
+      position: relative;
+      width: 220px;
+      margin: 0 auto;
+    }
+
+    .contacto-raton {
+      width: 100%;
+    }
+
+    .contacto-burbuja {
+      position: absolute;
+      width: 175px;
+      top: -30px;
+      left: calc(100% - 5px);
+      transition: transform .35s ease;
+    }
+
+    .contacto-burbuja:hover {
+      transform: scale(1.06);
+    }
+
+    .contacto-datos {
+      position: relative;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 75px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: end;
+      gap: 20px;
+    }
+
+    .contacto-grupo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      text-align: center;
+    }
+
+    .contacto-grupo:first-child {
+      justify-self: start;
+    }
+
+    .contacto-grupo:last-child {
+      justify-self: end;
+    }
+
+    .contacto-etiqueta {
+      font-size: 17px;
+    }
+
+    .contacto-boton {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 55px;
+      padding: 12px 28px;
+      border: 1px solid var(--texto);
+      border-radius: 999px;
+      background: var(--amarillo);
+      font-size: 16px;
+      white-space: nowrap;
+      transition: transform .3s ease, background .3s ease;
+    }
+
+    .contacto-boton:hover {
+      transform: translateY(-4px);
+      background: #efdf94;
+    }
+
+    /* ==========================
+       ANIMACIONES
+    ========================== */
+
+    .revelar {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .85s ease, transform .85s ease;
+    }
+
+    .revelar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 1400px) {
+
+      .titulo-principal {
+        font-size: clamp(100px, 20vw, 286px);
+      }
+
+    }
+
+    @media (max-width: 1050px) {
+
+      .portada-header {
+        font-size: 13px;
+        gap: 15px;
+      }
+
+      .menu-contacto {
+        width: 125px;
+      }
+
+      .destacado-grilla {
+        gap: 28px;
+      }
+
+      .destacado-descripcion {
+        font-size: 13px;
+      }
+
+      .destacado-categoria {
+        margin-bottom: 25px;
+      }
+
+      .destacado-reconocimiento {
+        margin-top: 30px;
+      }
+
+    }
+
+    @media (max-width: 900px) {
+
+      .portada-header {
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+
+      .presentacion-contenido {
+        gap: 7%;
+      }
+
+      .burbuja-hola {
+        width: 155px;
+        right: -30px;
+      }
+
+      .habilidades-contenido {
+        gap: 8%;
+      }
+
+      .proyectos-grilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .destacado-grilla {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+      }
+
+      .destacado-centro {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        align-self: start;
+      }
+
+      .destacado-izquierda {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .destacado-derecha {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .destacado-descripcion,
+      .destacado-reconocimiento {
+        max-width: 650px;
+      }
+
+      .contacto-ilustracion {
+        width: 190px;
+      }
+
+      .contacto-burbuja {
+        width: 150px;
+      }
+
+      .contacto-boton {
+        font-size: 12px;
+        padding: 11px 15px;
+      }
+
+    }
+
+    @media (max-width: 768px) {
+
+      :root {
+        --archivo-alto: 295px;
+        --archivo-separacion: 16px;
+      }
+
+      .titulo-principal {
+        font-size: 17vw;
+      }
+
+      .portada-header {
+        top: 5%;
+        font-size: 12px;
+        gap: 15px;
+      }
+
+      .menu-contacto {
+        width: 105px;
+      }
+
+      .personaje-contenedor {
+        width: 120px;
+      }
+
+      .especialidad {
+        font-size: 18px;
+      }
+
+      .sobre-mi {
+        padding: 0 7% 55px;
+      }
+
+      .presentacion-contenido {
+        grid-template-columns: 1fr;
+        gap: 65px;
+        padding-top: 90px;
+      }
+
+      .nombre-grande {
+        white-space: normal;
+      }
+
+      .presentacion-imagen {
+        width: 70%;
+      }
+
+      .habilidades-contenido {
+        grid-template-columns: 1fr;
+        gap: 75px;
+      }
+
+      .proyectos {
+        padding: 75px 7% 85px;
+      }
+
+      .proyectos-encabezado {
+        margin-bottom: 45px;
+      }
+
+      .proyectos-titulo {
+        margin-bottom: 28px;
+      }
+
+      .proyectos-grilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .destacado {
+        padding: 25px 7% 85px;
+      }
+
+      .archivo-grafico {
+        padding: 50px 0 40px;
+      }
+
+      .archivo-ventana {
+        padding: 45px 0;
+      }
+
+      .archivo-descripcion,
+      .proyectos-descripcion {
+        font-size: 15px;
+      }
+
+      .contacto {
+        min-height: 700px;
+        padding-top: 70px;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .portada-header {
+        justify-content: center;
+        column-gap: 20px;
+        row-gap: 10px;
+      }
+
+      .menu-contacto {
+        width: 100px;
+      }
+
+      .destacado-grilla {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .destacado-centro,
+      .destacado-izquierda,
+      .destacado-derecha {
+        grid-column: 1;
+      }
+
+      .destacado-centro {
+        grid-row: 1;
+      }
+
+      .destacado-izquierda {
+        grid-row: 2;
+      }
+
+      .destacado-derecha {
+        grid-row: 3;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .destacado-reconocimiento {
+        font-size: 31px;
+      }
+
+      .destacado-figura figcaption {
+        font-size: 11px;
+      }
+
+      .contacto {
+        min-height: 720px;
+        padding-top: 70px;
+      }
+
+      .contacto-titulo {
+        font-size: clamp(36px, 9vw, 50px);
+        margin-bottom: 65px;
+      }
+
+      .contacto-ilustracion {
+        width: 170px;
+      }
+
+      .contacto-burbuja {
+        width: 130px;
+      }
+
+      .contacto-datos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 17px;
+        padding-top: 65px;
+      }
+
+      .contacto-boton {
+        min-width: 215px;
+        min-height: 45px;
+        font-size: 12px;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .proyectos-grilla {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    /* ==========================
+       ACCESIBILIDAD
+    ========================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .revelar {
+        opacity: 1;
+        transform: none;
+      }
+
+      .archivo-ventana {
+        overflow-x: auto;
+      }
+
+      .archivo-pieza:hover {
+        transform: none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<main>
+
+  <!-- ==========================
+       PORTADA
+  ========================== -->
+
+  <section class="portada" id="inicio">
+
+    <nav class="portada-header">
+
+      <a href="#sobre-mi" class="menu-boton">
+
+        JAVIERA ESPINOZA GAC
+
+        <span class="flecha">↗</span>
+
+      </a>
+
+      <a href="#proyectos" class="menu-boton">
+
+        PROYECTOS
+
+        <span class="flecha">↗</span>
+
+      </a>
+
+      <!-- NUEVO ACCESO A ARCHIVO GRÁFICO -->
+
+      <a href="#archivo-grafico" class="menu-boton">
+
+        ARCHIVO GRÁFICO
+
+        <span class="flecha">↗</span>
+
+      </a>
+
+      <a href="#contacto"
+   class="menu-contacto"
+   aria-label="Contacto">
+
+  <img
+    src="burbujas/burbuja 03.png"
+    alt=""
+    id="burbujaContacto"
+    draggable="false">
+
+  <span class="menu-contacto-texto">
+    CONTACTO
+  </span>
+
+  <span
+    class="menu-contacto-respaldo"
+    id="contactoRespaldo">
+    CONTACTO
+  </span>
+
+</a>
+    
+
+      <span>2026–2027</span>
+
+    </nav>
+
+    <div class="portada-centro">
+
+      <h1 class="titulo-principal">
+        Portafolio
+      </h1>
+
+      <div class="identidad">
+
+        <div class="personaje-contenedor">
+
+          <img
+            src="assets/YoRaton.png"
+            alt="YoRaton"
+            class="personaje"
+            draggable="false">
+
+        </div>
+
+        <p class="especialidad">
+
+          DISEÑO GRÁFICO:<br>
+          ESPECIALIDAD<br>
+          MULTIMEDIA
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       PRESENTACIÓN
+  ========================== -->
+
+  <section class="sobre-mi" id="sobre-mi">
+
+    <div class="sobre-mi-contenedor">
+
+      <header class="seccion-encabezado">
+        PRESENTACIÓN
+      </header>
+
+      <div class="presentacion-contenido">
+
+        <div class="presentacion-texto revelar">
+
+          <h2 class="nombre-grande">
+            <em>Javiera</em> Espinoza Gac
+          </h2>
+
+          <p>
+            Soy estudiante de tercer año de Diseño Gráfico
+            en UNIACC.
+          </p>
+
+          <p>
+            Siempre me ha gustado crear cosas, dibujar,
+            experimentar con materiales y encontrar formas
+            de darle vida a las ideas. Con el tiempo,
+            ese interés fue tomando forma a través del diseño,
+            observando, recopilando ideas y descubriendo
+            nuevas formas de hacer las cosas.
+          </p>
+
+          <p>
+            Disfruto especialmente el diseño editorial,
+            la ilustración tanto digital como análoga,
+            las composiciones bien diagramadas y la
+            construcción de universos visuales.
+            Fuera del diseño, encuentro inspiración en
+            los libros, la fotografía, la música, el cine
+            y en las cosas cotidianas que muchas veces
+            pasan desapercibidas.
+          </p>
+
+        </div>
+
+        <div class="presentacion-imagen revelar">
+
+          <img
+            src="assets/yo.jpg"
+            alt="Javiera Espinoza Gac"
+            class="foto-personal"
+            draggable="false">
+
+          <img
+            src="burbujas/burbuja01.png"
+            alt="Burbuja de saludo"
+            class="burbuja-hola"
+            draggable="false">
+
+        </div>
+
+      </div>
+
+      <!-- ==========================
+           HABILIDADES
+      ========================== -->
+
+      <div class="habilidades-contenido" id="habilidades">
+
+        <div class="revelar">
+
+          <h3 class="subtitulo">
+            ( HERRAMIENTAS DIGITALES )
+          </h3>
+
+          <div class="herramientas-lista">
+
+            <div class="herramienta">
+
+              <span class="herramienta-nombre">
+                Adobe Illustrator
+              </span>
+
+              <span class="herramienta-porcentaje" data-valor="90">
+                90%
+              </span>
+
+            </div>
+
+            <div class="herramienta">
+
+              <span class="herramienta-nombre">
+                Adobe Indesign
+              </span>
+
+              <span class="herramienta-porcentaje" data-valor="90">
+                90%
+              </span>
+
+            </div>
+
+            <div class="herramienta">
+
+              <span class="herramienta-nombre">
+                Adobe Photoshop
+              </span>
+
+              <span class="herramienta-porcentaje" data-valor="50">
+                50%
+              </span>
+
+            </div>
+
+            <div class="herramienta">
+
+              <span class="herramienta-nombre">
+                Adobe After Effect
+              </span>
+
+              <span class="herramienta-porcentaje" data-valor="35">
+                35%
+              </span>
+
+            </div>
+
+            <div class="herramienta">
+
+              <span class="herramienta-nombre">
+                Canva
+              </span>
+
+              <span class="herramienta-porcentaje" data-valor="90">
+                90%
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="habilidades-derecha revelar">
+
+          <div class="bloque-habilidades">
+
+            <h3 class="subtitulo">
+              ( MIS HABILIDADES )
+            </h3>
+
+            <ul>
+              <li>Diseño y composición editorial.</li>
+              <li>Desarrollo de identidad visual.</li>
+              <li>Diseño tipográfico.</li>
+              <li>Ilustración y exploración gráfica.</li>
+              <li>Fotografía.</li>
+              <li>Redacción y desarrollo de contenidos.</li>
+            </ul>
+
+          </div>
+
+          <div class="bloque-habilidades">
+
+            <h3 class="subtitulo">
+              ( MI FORMA DE TRABAJO )
+            </h3>
+
+            <ul>
+              <li>Organización y planificación del trabajo.</li>
+              <li>Atención al detalle y compromiso con la calidad.</li>
+              <li>Comunicación efectiva.</li>
+              <li>Iniciativa y autonomía en el desarrollo de tareas.</li>
+              <li>Trabajo en equipo y disposición para recibir retroalimentación.</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       PROYECTOS
+
+       NUEVA UBICACIÓN
+  ========================== -->
+
+  <section class="proyectos" id="proyectos">
+
+    <div class="proyectos-contenedor">
+
+      <header class="proyectos-encabezado revelar">
+
+        <h2 class="proyectos-titulo">
+          Proyectos
+        </h2>
+
+        <p class="proyectos-descripcion">
+          Una selección de proyectos desarrollados durante mi
+          formación académica, que reúne distintas áreas del
+          diseño gráfico. Cada propuesta aborda un desafío
+          comunicacional desde la investigación, la
+          conceptualización y el desarrollo visual, dando cuenta
+          de mi proceso creativo y mi capacidad para construir
+          soluciones gráficas.
+        </p>
+
+      </header>
+
+      <div class="proyectos-grilla">
+
+        <!-- PROYECTO 01 -->
+
+        <a href="proyectos/proyecto01.html" class="proyecto revelar">
+
+          <div class="proyecto-imagen">
+
+            <img
+              src="imagenes-proyectos/proyecto01/Foto 01.jpg"
+              alt="Visual Order, Mental Chaos"
+              loading="lazy"
+              draggable="false">
+
+          </div>
+
+          <div class="proyecto-info">
+
+            <span>Diseño editorial e ilustración</span>
+
+            <span class="proyecto-numero">01</span>
+
+          </div>
+
+        </a>
+
+        <!-- PROYECTO 02 -->
+
+        <a href="proyectos/proyecto02.html" class="proyecto revelar">
+
+          <div class="proyecto-imagen">
+
+            <img
+              src="imagenes-proyectos/proyecto02/Foto02.png"
+              alt="Manual de marca SAMAY"
+              loading="lazy"
+              draggable="false">
+
+          </div>
+
+          <div class="proyecto-info">
+
+            <span>Identidad visual y manual de marca</span>
+
+            <span class="proyecto-numero">02</span>
+
+          </div>
+
+        </a>
+
+        <!-- PROYECTO 03 -->
+
+        <a href="proyectos/proyecto03.html" class="proyecto revelar">
+
+          <div class="proyecto-imagen">
+
+            <img
+              src="imagenes-proyectos/proyecto03/Foto06.png"
+              alt="Cozy Reading"
+              loading="lazy"
+              draggable="false">
+
+          </div>
+
+          <div class="proyecto-info">
+
+            <span>Motion graphics y animación 2D</span>
+
+            <span class="proyecto-numero">03</span>
+
+          </div>
+
+        </a>
+
+        <!-- PROYECTO 04 -->
+
+        <a href="proyectos/proyecto04.html" class="proyecto revelar">
+
+          <div class="proyecto-imagen">
+
+            <img
+              src="imagenes-proyectos/proyecto04/Foto02.png"
+              alt="LATTE — Diseño de familia tipográfica"
+              loading="lazy"
+              draggable="false">
+
+          </div>
+
+          <div class="proyecto-info">
+
+            <span>Diseño de familia tipográfica</span>
+
+            <span class="proyecto-numero">04</span>
+
+          </div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       PROYECTO DESTACADO
+
+       SIN ANIMACIÓN DE ENTRADA
+  ========================== -->
+
+  <section class="destacado" id="proyecto-destacado">
+
+    <div class="destacado-contenedor">
+
+      <header class="destacado-encabezado">
+
+        <h2 class="destacado-seccion-titulo">
+          Proyecto destacado
+        </h2>
+
+      </header>
+
+      <div class="destacado-grilla">
+
+        <!-- COLUMNA IZQUIERDA -->
+
+        <div class="destacado-izquierda">
+
+          <figure class="destacado-imagen-unica">
+
+            <img
+              src="imagenes-proyectos/Proyecto destacado/Foto01.png"
+              alt="Composiciones geométricas de la baldosa Recorriendo Franklin"
+              loading="eager"
+              decoding="async"
+              draggable="false">
+
+          </figure>
+
+        </div>
+
+        <!-- COLUMNA CENTRAL -->
+
+        <article class="destacado-centro">
+
+          <h3 class="destacado-nombre">
+            Recorriendo <em>Franklin</em>
+          </h3>
+
+          <p class="destacado-categoria">
+            DISEÑO DE BALDOSA | 2024
+          </p>
+
+          <p class="destacado-descripcion">
+            Propuesta de diseño desarrollada para el
+            1.er Concurso Nacional para Estudiantes de
+            Baldosas Córdoba y Barrio Matadero Franklin,
+            en el marco del Mes del Diseño 2024.
+            Inspirada en la identidad y el movimiento
+            del Barrio Franklin, la baldosa busca
+            representar sus recorridos, espacios y
+            diversidad a través de una composición de
+            formas geométricas interconectadas.
+            Mediante círculos, curvas y una paleta de
+            colores que combina tonos amarillos,
+            lilas y azules, la propuesta reúne
+            elementos tradicionales y contemporáneos
+            en un diseño modular que cobra una nueva
+            dimensión al repetirse.
+          </p>
+
+          <p class="destacado-reconocimiento">
+            Reconocimiento: Proyecto seleccionado
+            como finalista en el concurso nacional
+            de 2024.
+          </p>
+
+        </article>
+
+        <!-- COLUMNA DERECHA -->
+
+        <div class="destacado-derecha">
+
+          <figure class="destacado-figura destacado-figura--analoga">
+
+            <img
+              src="imagenes-proyectos/Proyecto destacado/Foto03.jpg"
+              alt="Experimentación análoga de la baldosa Recorriendo Franklin"
+              loading="eager"
+              decoding="async"
+              draggable="false">
+
+            <figcaption>
+              [Diseño de baldosa, primera experimentación análoga de
+              «Recorriendo Franklin», UNIACC 2026]
+            </figcaption>
+
+          </figure>
+
+          <figure class="destacado-figura">
+
+            <img
+              src="imagenes-proyectos/Proyecto destacado/Foto02.jpg"
+              alt="Patrón digital de la baldosa Recorriendo Franklin"
+              loading="eager"
+              decoding="async"
+              draggable="false">
+
+            <figcaption>
+              [Diseño de patrón digital de baldosa
+              «Recorriendo Franklin», UNIACC 2026]
+            </figcaption>
+
+          </figure>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       ARCHIVO GRÁFICO
+
+       NUEVA UBICACIÓN:
+       ANTES DE CONTACTO
+  ========================== -->
+
+  <section class="archivo-grafico" id="archivo-grafico">
+
+    <header class="archivo-encabezado revelar">
+
+      <h2 class="archivo-titulo">
+        Archivo gráfico
+      </h2>
+
+      <p class="archivo-descripcion">
+        Una colección de exploraciones gráficas personales
+        que reúne mis intereses por el diseño editorial,
+        la ilustración y la composición visual. Un espacio
+        para experimentar libremente con la tipografía,
+        el color, la diagramación y los recursos vectoriales,
+        dando forma a distintos lenguajes e inquietudes creativas.
+      </p>
+
+    </header>
+
+    <!-- CARRUSEL AUTOMÁTICO -->
+
+    <div
+      class="archivo-ventana"
+      id="archivoVentana"
+      aria-label="Colección de exploraciones gráficas">
+
+      <div class="archivo-pista" id="archivoPista">
+
+        <!--
+          Las imágenes y videos se incorporan
+          desde el listado al final del código.
+        -->
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       CONTACTO
+  ========================== -->
+
+  <section class="contacto" id="contacto">
+
+    <h2 class="contacto-titulo revelar">
+      Gracias por revisar mi trabajo
+    </h2>
+
+    <div class="contacto-ilustracion revelar">
+
+      <img
+        src="assets/YoRaton.png"
+        alt="YoRaton"
+        class="contacto-raton"
+        draggable="false">
+
+      <img
+        src="burbujas/burbuja02.png"
+        alt="Trabajemos juntos"
+        class="contacto-burbuja"
+        draggable="false">
+
+    </div>
+
+    <div class="contacto-datos revelar">
+
+      <div class="contacto-grupo">
+
+        <span class="contacto-etiqueta">
+          Instagram
+        </span>
+
+        <a
+          href="https://www.instagram.com/javierabe.g"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contacto-boton">
+
+          @JAVIERABE.G
+
+        </a>
+
+      </div>
+
+      <div class="contacto-grupo">
+
+        <span class="contacto-etiqueta">
+          Correo
+        </span>
+
+        <a
+          href="mailto:javiera.espinoza@uniacc.edu"
+          class="contacto-boton">
+
+          JAVIERA.ESPINOZA@UNIACC.EDU
+
+        </a>
+
+      </div>
+
+      <div class="contacto-grupo">
+
+        <span class="contacto-etiqueta">
+          Teléfono
+        </span>
+
+        <a
+          href="tel:+56958765789"
+          class="contacto-boton">
+
+          +569 5876 5789
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ==========================
+     BOTÓN DE CONTACTO
+
+     DETECCIÓN DEL ARCHIVO
+  ========================== */
+
+  const burbujaContacto = document.getElementById(
+    "burbujaContacto"
+  );
+
+  const contactoRespaldo = document.getElementById(
+    "contactoRespaldo"
+  );
+
+  const rutasBurbuja = [
+
+    "burbujas/burbuja 03.png",
+    "burbujas/burbuja03.png",
+    "burbujas/Burbuja 03.png",
+    "burbujas/Burbuja03.png",
+    "burbujas/burbuja 03.jpg",
+    "burbujas/burbuja03.jpg",
+    "burbujas/burbuja 03.PNG",
+    "burbujas/burbuja03.PNG"
+
+  ];
+
+  let intentoBurbuja = 0;
+
+  if (burbujaContacto) {
+
+    function buscarBurbuja() {
+
+      intentoBurbuja++;
+
+      if (intentoBurbuja < rutasBurbuja.length) {
+
+        burbujaContacto.src =
+          rutasBurbuja[intentoBurbuja];
+
+      } else {
+
+        burbujaContacto.style.display = "none";
+
+        contactoRespaldo.style.display = "inline-flex";
+
+      }
+
+    }
+
+    burbujaContacto.addEventListener(
+      "error",
+      buscarBurbuja
+    );
+
+    if (
+      burbujaContacto.complete &&
+      burbujaContacto.naturalWidth === 0
+    ) {
+
+      buscarBurbuja();
+
+    }
+
+  }
+
+  /* ==========================
+     EVITAR ARRASTRE DE IMÁGENES
+  ========================== */
+
+  document.addEventListener("dragstart", evento => {
+
+    if (evento.target instanceof HTMLImageElement) {
+
+      evento.preventDefault();
+
+    }
+
+  });
+
+  /* ==========================
+     YORATON
+  ========================== */
+
+  const contenedor = document.querySelector(
+    ".personaje-contenedor"
+  );
+
+  const raton = document.querySelector(
+    ".personaje"
+  );
+
+  if (contenedor && raton) {
+
+    contenedor.addEventListener("mouseenter", () => {
+
+      raton.classList.remove("girando");
+
+      void raton.offsetWidth;
+
+      raton.classList.add("girando");
+
+    });
+
+    raton.addEventListener("animationend", evento => {
+
+      if (evento.animationName === "vueltaCompleta") {
+
+        raton.classList.remove("girando");
+
+      }
+
+    });
+
+  }
+
+  /* ==========================
+     APARICIONES AL DESPLAZARSE
+
+     EXCEPTO PROYECTO DESTACADO
+  ========================== */
+
+  const elementos = document.querySelectorAll(
+    ".revelar"
+  );
+
+  if ("IntersectionObserver" in window) {
+
+    const observador = new IntersectionObserver(
+
+      entradas => {
+
+        entradas.forEach(entrada => {
+
+          if (entrada.isIntersecting) {
+
+            entrada.target.classList.add("visible");
+
+            observador.unobserve(entrada.target);
+
+          }
+
+        });
+
+      },
+
+      {
+        threshold: 0.12
+      }
+
+    );
+
+    elementos.forEach(elemento => {
+
+      observador.observe(elemento);
+
+    });
+
+  } else {
+
+    elementos.forEach(elemento => {
+
+      elemento.classList.add("visible");
+
+    });
+
+  }
+
+  /* ==========================
+     PORCENTAJES ANIMADOS
+  ========================== */
+
+  const porcentajes = document.querySelectorAll(
+    ".herramienta-porcentaje"
+  );
+
+  if ("IntersectionObserver" in window) {
+
+    const observadorPorcentajes = new IntersectionObserver(
+
+      entradas => {
+
+        entradas.forEach(entrada => {
+
+          if (!entrada.isIntersecting) return;
+
+          const elemento = entrada.target;
+
+          const valor = Number(
+            elemento.dataset.valor
+          );
+
+          const inicio = performance.now();
+
+          const duracion = 1100;
+
+          function animar(tiempo) {
+
+            const progreso = Math.min(
+              (tiempo - inicio) / duracion,
+              1
+            );
+
+            const suavizado =
+              1 - Math.pow(1 - progreso, 3);
+
+            elemento.textContent =
+              Math.round(valor * suavizado) + "%";
+
+            if (progreso < 1) {
+
+              requestAnimationFrame(animar);
+
+            }
+
+          }
+
+          requestAnimationFrame(animar);
+
+          observadorPorcentajes.unobserve(elemento);
+
+        });
+
+      },
+
+      {
+        threshold: 0.5
+      }
+
+    );
+
+    porcentajes.forEach(elemento => {
+
+      observadorPorcentajes.observe(elemento);
+
+    });
+
+  }
+
+  /* ==========================================
+     ARCHIVO GRÁFICO
+
+     AGREGA AQUÍ TODAS TUS IMÁGENES Y VIDEOS
+  ========================================== */
+
+  const carpetaArchivo = "archivo-grafico/";
+
+  const archivos = [
+
+    "Foto01.jpg",
+    "Foto02.jpg",
+    "Foto03.jpg",
+
+    // FUTURAS IMÁGENES:
+
+    // "Foto04.jpg",
+    // "Foto05.jpg",
+    // "Foto06.jpg",
+    // "Foto07.jpg",
+    // "Foto08.jpg",
+    // "Foto09.jpg",
+    // "Foto10.jpg",
+
+    // FUTUROS VIDEOS:
+
+    // "Video01.mp4",
+    // "Video02.mp4",
+
+  ];
+
+  /* ==========================================
+     CONFIGURACIÓN DEL CARRUSEL
+  ========================================== */
+
+  const ventana = document.getElementById(
+    "archivoVentana"
+  );
+
+  const pista = document.getElementById(
+    "archivoPista"
+  );
+
+  const movimientoReducido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  /*
+    VELOCIDAD DEL CARRUSEL
+
+    30 = más lento
+    45 = velocidad actual
+    65 = más rápido
+  */
+
+  const velocidadCarrusel = 45;
+
+  let desplazamiento = 0;
+
+  let anchoGrupo = 0;
+
+  let tiempoAnterior = 0;
+
+  let carruselVisible = true;
+
+  let archivosCargados = [];
+
+  /* ==========================================
+     CARGAR IMÁGENES Y DETECTAR PROPORCIONES
+  ========================================== */
+
+  function cargarImagen(archivo) {
+
+    return new Promise(resolve => {
+
+      const nombreBase = archivo.replace(/\.[^.]+$/, "");
+
+      const extensiones = [
+
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "gif",
+        "JPG",
+        "JPEG",
+        "PNG",
+        "WEBP"
+
+      ];
+
+      const rutas = [...new Set([
+
+        carpetaArchivo + archivo,
+
+        ...extensiones.map(extension =>
+
+          carpetaArchivo + nombreBase + "." + extension
+
+        )
+
+      ])];
+
+      let intento = 0;
+
+      const imagen = new Image();
+
+      imagen.onload = () => {
+
+        resolve({
+
+          nombre: archivo,
+
+          ruta: rutas[intento],
+
+          tipo: "imagen",
+
+          proporcion:
+            imagen.naturalWidth / imagen.naturalHeight
+
+        });
+
+      };
+
+      imagen.onerror = () => {
+
+        intento++;
+
+        if (intento < rutas.length) {
+
+          imagen.src = rutas[intento];
+
+        } else {
+
+          console.warn(
+            "No se encontró la imagen:",
+            archivo
+          );
+
+          resolve(null);
+
+        }
+
+      };
+
+      imagen.src = rutas[intento];
+
+    });
+
+  }
+
+  /* ==========================================
+     CARGAR VIDEOS Y DETECTAR PROPORCIONES
+  ========================================== */
+
+  function cargarVideo(archivo) {
+
+    return new Promise(resolve => {
+
+      const video = document.createElement("video");
+
+      video.preload = "metadata";
+
+      video.muted = true;
+
+      video.playsInline = true;
+
+      video.onloadedmetadata = () => {
+
+        resolve({
+
+          nombre: archivo,
+
+          ruta: carpetaArchivo + archivo,
+
+          tipo: "video",
+
+          proporcion:
+            video.videoWidth / video.videoHeight || 16 / 9
+
+        });
+
+      };
+
+      video.onerror = () => {
+
+        console.warn(
+          "No se encontró el video:",
+          archivo
+        );
+
+        resolve(null);
+
+      };
+
+      video.src = carpetaArchivo + archivo;
+
+    });
+
+  }
+
+  /* ==========================================
+     PREPARAR TODOS LOS ARCHIVOS
+  ========================================== */
+
+  async function prepararArchivos() {
+
+    const resultados = await Promise.all(
+
+      archivos.map(archivo => {
+
+        const esVideo =
+          /\.(mp4|webm|ogv|mov)$/i.test(archivo);
+
+        if (esVideo) {
+
+          return cargarVideo(archivo);
+
+        }
+
+        return cargarImagen(archivo);
+
+      })
+
+    );
+
+    archivosCargados = resultados.filter(Boolean);
+
+    construirCarrusel();
+
+  }
+
+  /* ==========================================
+     CREAR PIEZAS
+
+     MISMA ALTURA Y ANCHO PROPORCIONAL
+  ========================================== */
+
+  function crearPieza(archivo) {
+
+    const pieza = document.createElement("figure");
+
+    pieza.className = "archivo-pieza";
+
+    pieza.style.aspectRatio =
+      String(archivo.proporcion);
+
+    if (archivo.tipo === "video") {
+
+      const video = document.createElement("video");
+
+      video.src = archivo.ruta;
+
+      video.autoplay = !movimientoReducido.matches;
+
+      video.loop = true;
+
+      video.muted = true;
+
+      video.defaultMuted = true;
+
+      video.playsInline = true;
+
+      video.preload = "metadata";
+
+      video.setAttribute(
+        "aria-label",
+        archivo.nombre
+      );
+
+      if (movimientoReducido.matches) {
+
+        video.controls = true;
+
+      }
+
+      pieza.appendChild(video);
+
+    } else {
+
+      const imagen = document.createElement("img");
+
+      imagen.src = archivo.ruta;
+
+      imagen.alt =
+        archivo.nombre.replace(/\.[^.]+$/, "");
+
+      imagen.draggable = false;
+
+      imagen.decoding = "async";
+
+      pieza.appendChild(imagen);
+
+    }
+
+    return pieza;
+
+  }
+
+  /* ==========================================
+     CONTROL DE REPRODUCCIÓN DE VIDEOS
+  ========================================== */
+
+  function actualizarVideos() {
+
+    pista.querySelectorAll("video").forEach(video => {
+
+      video.muted = true;
+
+      if (
+
+        carruselVisible &&
+
+        !movimientoReducido.matches &&
+
+        !document.hidden
+
+      ) {
+
+        video.play().catch(() => {});
+
+      } else {
+
+        video.pause();
+
+      }
+
+    });
+
+  }
+
+  /* ==========================================
+     CONSTRUIR CARRUSEL INFINITO
+  ========================================== */
+
+  function construirCarrusel() {
+
+    pista.innerHTML = "";
+
+    desplazamiento = 0;
+
+    anchoGrupo = 0;
+
+    pista.style.transform =
+      "translate3d(0, 0, 0)";
+
+    if (archivosCargados.length === 0) {
+
+      ventana.hidden = true;
+
+      return;
+
+    }
+
+    ventana.hidden = false;
+
+    const grupo = document.createElement("div");
+
+    grupo.className = "archivo-grupo";
+
+    archivosCargados.forEach(archivo => {
+
+      grupo.appendChild(
+        crearPieza(archivo)
+      );
+
+    });
+
+    pista.appendChild(grupo);
+
+    if (movimientoReducido.matches) {
+
+      anchoGrupo = grupo.getBoundingClientRect().width;
+
+      return;
+
+    }
+
+    /*
+      Repetir las piezas hasta cubrir
+      el ancho de la pantalla.
+    */
+
+    let repeticiones = 0;
+
+    while (
+
+      grupo.getBoundingClientRect().width < ventana.clientWidth
+
+      && repeticiones < 100
+
+    ) {
+
+      archivosCargados.forEach(archivo => {
+
+        const copia = crearPieza(archivo);
+
+        copia.setAttribute(
+          "aria-hidden",
+          "true"
+        );
+
+        grupo.appendChild(copia);
+
+      });
+
+      repeticiones++;
+
+    }
+
+    /*
+      Segundo grupo idéntico para
+      mantener el movimiento infinito.
+    */
+
+    const segundoGrupo = document.createElement("div");
+
+    segundoGrupo.className = "archivo-grupo";
+
+    segundoGrupo.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    const cantidadRepeticiones = repeticiones + 1;
+
+    for (
+
+      let i = 0;
+
+      i < cantidadRepeticiones;
+
+      i++
+
+    ) {
+
+      archivosCargados.forEach(archivo => {
+
+        segundoGrupo.appendChild(
+          crearPieza(archivo)
+        );
+
+      });
+
+    }
+
+    pista.appendChild(segundoGrupo);
+
+    anchoGrupo = grupo.getBoundingClientRect().width;
+
+    actualizarVideos();
+
+  }
+
+  /* ==========================================
+     ANIMACIÓN CONTINUA DEL CARRUSEL
+
+     NO SE DETIENE AL PASAR EL MOUSE
+  ========================================== */
+
+  function animarCarrusel(tiempo) {
+
+    if (!tiempoAnterior) {
+
+      tiempoAnterior = tiempo;
+
+    }
+
+    const delta = Math.min(
+
+      (tiempo - tiempoAnterior) / 1000,
+
+      0.05
+
+    );
+
+    tiempoAnterior = tiempo;
+
+    if (
+
+      carruselVisible &&
+
+      !movimientoReducido.matches &&
+
+      !document.hidden &&
+
+      anchoGrupo > 0
+
+    ) {
+
+      desplazamiento += velocidadCarrusel * delta;
+
+      desplazamiento %= anchoGrupo;
+
+      pista.style.transform =
+
+        `translate3d(${-desplazamiento}px, 0, 0)`;
+
+    }
+
+    requestAnimationFrame(animarCarrusel);
+
+  }
+
+  /* ==========================================
+     VISIBILIDAD DEL CARRUSEL
+  ========================================== */
+
+  if ("IntersectionObserver" in window) {
+
+    const observadorArchivo = new IntersectionObserver(
+
+      entradas => {
+
+        entradas.forEach(entrada => {
+
+          carruselVisible = entrada.isIntersecting;
+
+          actualizarVideos();
+
+        });
+
+      },
+
+      {
+        threshold: 0.05
+      }
+
+    );
+
+    observadorArchivo.observe(ventana);
+
+  }
+
+  /* ==========================================
+     INICIAR CARRUSEL
+  ========================================== */
+
+  prepararArchivos();
+
+  requestAnimationFrame(animarCarrusel);
+
+  /* ==========================================
+     ADAPTACIÓN AL TAMAÑO DE PANTALLA
+  ========================================== */
+
+  let temporizadorResize;
+
+  window.addEventListener("resize", () => {
+
+    clearTimeout(temporizadorResize);
+
+    temporizadorResize = setTimeout(() => {
+
+      construirCarrusel();
+
+    }, 200);
+
+  });
+
+  /* ==========================================
+     VISIBILIDAD DE LA PESTAÑA
+  ========================================== */
+
+  document.addEventListener("visibilitychange", () => {
+
+    actualizarVideos();
+
+  });
+
+  /* ==========================================
+     PREFERENCIAS DE ACCESIBILIDAD
+  ========================================== */
+
+  movimientoReducido.addEventListener("change", () => {
+
+    construirCarrusel();
+
+  });
+
+});
+
+</script>
+
+</body>
+
+</html>
